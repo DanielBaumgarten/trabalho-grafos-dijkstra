@@ -1,0 +1,16 @@
+Rio_de_Janeiro Niteroi 8
+Niteroi Sao_Goncalo 7
+Sao_Goncalo Itaborai 9
+Itaborai Rio_Bonito 12
+Rio_Bonito Silva_Jardim 14
+Silva_Jardim Cabo_Frio 18
+
+Rio_de_Janeiro Duque_de_Caxias 10
+Duque_de_Caxias Petropolis 15
+Petropolis Teresopolis 12
+Teresopolis Nova_Friburgo 20
+Nova_Friburgo Silva_Jardim 16
+
+Niteroi Marica 11
+Marica Saquarema 14
+Saquarema Cabo_Frio 18
