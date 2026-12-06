@@ -1,29 +1,46 @@
-class Grafo:
+import heapq
 
-    def __init__(self):
-        self.grafo = {}
 
-    def adicionar_aresta(self, origem, destino, distancia):
+def dijkstra(grafo, origem, destino):
+    distancias = {
+        cidade: float("inf")
+        for cidade in grafo
+    }
 
-        if origem not in self.grafo:
-            self.grafo[origem] = []
+    distancias[origem] = 0
 
-        if destino not in self.grafo:
-            self.grafo[destino] = []
+    anteriores = {}
 
-        self.grafo[origem].append((destino, distancia))
-        self.grafo[destino].append((origem, distancia))
+    fila = [(0, origem)]
 
-    def carregar_arquivo(self, nome_arquivo):
+    while fila:
+        distancia_atual, cidade_atual = heapq.heappop(fila)
 
-        with open(nome_arquivo, "r", encoding="utf-8") as arquivo:
+        if cidade_atual == destino:
+            break
 
-            for linha in arquivo:
+        for vizinho, peso in grafo[cidade_atual]:
 
-                origem, destino, distancia = linha.split()
+            nova_distancia = distancia_atual + peso
 
-                self.adicionar_aresta(
-                    origem,
-                    destino,
-                    int(distancia)
+            if nova_distancia < distancias[vizinho]:
+
+                distancias[vizinho] = nova_distancia
+
+                anteriores[vizinho] = cidade_atual
+
+                heapq.heappush(
+                    fila,
+                    (nova_distancia, vizinho)
                 )
+
+    caminho = []
+    atual = destino
+
+    while atual in anteriores:
+        caminho.insert(0, atual)
+        atual = anteriores[atual]
+
+    caminho.insert(0, origem)
+
+    return distancias[destino], caminho
