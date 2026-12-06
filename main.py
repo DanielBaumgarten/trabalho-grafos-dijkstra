@@ -21,5 +21,4 @@ print("\nMenor distância:", distancia, "km")
 
 print("\nCaminho encontrado:")
 
-for cidade in caminho:
-    print(cidade)
+print(" -> ".join(caminho))
